@@ -139,7 +139,6 @@ export function estimatePitch(samples: Float32Array, config: YinConfig): PitchFr
     maxFreq = 500,
   } = config;
 
-  const tauMin = Math.floor(sampleRate / maxFreq);
   const tauMax = Math.floor(sampleRate / minFreq);
 
   const frames: PitchFrame[] = [];

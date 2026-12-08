@@ -1,17 +1,38 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101522" />
-    <meta
-      name="description"
-      content="pitchline estimates the pitch contour of a short voice clip and compares it with a reference contour. Everything stays on your device."
-    />
-    <title>pitchline</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="pitchline — record a voice clip, estimate its pitch contour from scratch, and compare it with a reference." />
+    <meta name="theme-color" content="#0f172a" />
+    <title>pitchline — pitch tracking from scratch</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <h1>pitchline</h1>
+      <p class="tagline">Record a voice clip, estimate its pitch contour from scratch, and compare it with a reference.</p>
+
+      <div class="controls">
+        <button id="record-btn">🎤 Record (3s)</button>
+        <button id="load-btn">📁 Load WAV</button>
+        <input type="file" id="file-input" accept=".wav,audio/wav" />
+        <select id="ref-select">
+          <option value="rising">Rising contour</option>
+          <option value="falling">Falling contour</option>
+          <option value="dip">Dip contour</option>
+        </select>
+      </div>
+
+      <canvas id="chart" width="800" height="300"></canvas>
+
+      <p class="status" id="status">Load a WAV file to begin.</p>
+
+      <div class="summary" id="summary" style="display: none;">
+        <strong>Comparison:</strong>
+        <span id="summary-text"></span>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
