@@ -1,0 +1,25 @@
+{
+  "name": "pitchline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Browser tool that estimates a voice pitch contour from scratch (YIN) and compares it with a reference contour (DTW).",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "npm run build && playwright test",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "bench:cents": "node scripts/cents-table.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
