@@ -2,7 +2,6 @@
 // not sure if this is useful but seemed like a cool idea
 
 import { dtw, summarizeComparison } from './dtw';
-import { hzToSemitones } from './yin';
 
 export interface ComparisonResult {
   dtwDistance: number;

@@ -2,7 +2,7 @@
 // this is hard, real polyphonic pitch detection needs ML
 // but this simple version can detect 2-3 strong harmonics
 
-import { estimatePitch, type PitchFrame } from './yin';
+import type { PitchFrame } from './yin';
 
 export interface PolyphonyResult {
   frames: PitchFrame[];
