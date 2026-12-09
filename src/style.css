@@ -1,112 +1,250 @@
+/* 2025 modern UI for pitchline - audio visualization theme */
 :root {
   color-scheme: dark;
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #3b82f6;
-  --border: #334155;
+
+  /* dark theme with purple/cyan accents */
+  --bg: #0a0e27;
+  --surface: rgba(30, 35, 60, 0.8);
+  --surface-solid: #1e2340;
+  --text: #e0e7ff;
+  --text-secondary: #94a3b8;
+  --border: rgba(148, 163, 184, 0.1);
+  --border-solid: #2d3560;
+
+  /* accent - cyan to purple gradient */
+  --accent: #06b6d4;
+  --accent-hover: #0891b2;
+  --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #8b5cf6 100%);
+  --accent-contrast: #ffffff;
+
+  /* semantic */
+  --danger: #ef4444;
+  --ok: #10b981;
+  --warning: #f59e0b;
+
+  /* effects */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 25px rgba(6, 182, 212, 0.4);
+
+  /* spacing */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  /* typography */
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* animations */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 #app {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: 32px 24px 80px;
 }
 
 h1 {
-  margin: 0 0 8px;
-  font-size: 28px;
-  letter-spacing: -0.02em;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
 }
 
 .tagline {
-  margin: 0 0 24px;
-  color: var(--muted);
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
 }
 
 .controls {
   display: flex;
   gap: 12px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
   align-items: center;
+  padding: 20px;
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
 }
 
 button {
-  background: var(--accent);
-  color: white;
+  background: var(--accent-gradient);
+  color: var(--accent-contrast);
   border: 0;
-  border-radius: 6px;
-  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
   font: inherit;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+  width: 300px;
+  height: 300px;
 }
 
 button:hover {
-  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(6, 182, 212, 0.6);
+}
+
+button:active {
+  transform: translateY(0);
 }
 
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
 select {
-  background: var(--surface);
+  background: var(--surface-solid);
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 12px;
+  border: 1px solid var(--border-solid);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
   font: inherit;
+  font-size: 14px;
+  transition: all var(--transition-fast);
+}
+
+select:hover {
+  border-color: var(--accent);
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
 }
 
 canvas {
   width: 100%;
-  max-width: 800px;
-  height: 300px;
+  max-width: 900px;
+  height: 350px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius-lg);
   display: block;
-  margin: 20px 0;
+  margin: 24px 0;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition);
+}
+
+canvas:hover {
+  box-shadow: var(--shadow-glow);
+  border-color: var(--accent);
 }
 
 .status {
-  color: var(--muted);
+  color: var(--text-secondary);
   font-size: 14px;
-  margin: 12px 0;
+  margin: 16px 0;
   min-height: 1.5em;
+  font-weight: 500;
 }
 
 .summary {
   background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 16px;
-  margin-top: 20px;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-top: 24px;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
+  box-shadow: var(--shadow);
+  animation: slideUp 0.4s var(--transition);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .summary strong {
   color: var(--accent);
+  font-weight: 700;
 }
 
 input[type="file"] {
   display: none;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-solid);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* selection */
+::selection {
+  background: rgba(6, 182, 212, 0.3);
+  color: var(--text);
 }
