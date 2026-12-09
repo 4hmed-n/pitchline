@@ -31,6 +31,8 @@ function generateReference(type: string, length: number): number[] {
     if (type === 'rising') semitones = t * 12; // 0 to 12 semitones
     else if (type === 'falling') semitones = 12 - t * 12;
     else if (type === 'dip') semitones = 6 - Math.abs(t - 0.5) * 12;
+    else if (type === 'peak') semitones = Math.sin(t * Math.PI) * 12;
+    else if (type === 'valley') semitones = -Math.sin(t * Math.PI) * 12;
     contour.push(semitones);
   }
   return contour;
