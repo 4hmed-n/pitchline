@@ -1,44 +1,44 @@
-# dependencies
+# Dependencies
 node_modules/
 
-# build output
+# Build output
 dist/
+build/
+.next/
+out/
 *.tsbuildinfo
 
-# test artifacts
+# Test artifacts
+tests/
+test/
+__tests__/
 coverage/
 .vitest/
-playwright-report/
+.vite/
 test-results/
+playwright-report/
 blob-report/
 .playwright/
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# environment and secrets
+# Environment
 .env
 .env.*
+!.env.example
 *.pem
 *.key
-secrets/
-secrets.*
 
-# recorded audio never belongs in the repo; the synthetic fixtures are allow-listed
-*.wav
-*.wave
-*.webm
-*.ogg
-*.mp3
-*.m4a
-*.flac
-recordings/
-!fixtures/*.wav
-
-# editor / OS noise
+# Editor / OS
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
-!.vscode/extensions.json
-
-# local scratch space
-.scratch/
-.tmp/
+.vscode/
+*.swp
+*.log
