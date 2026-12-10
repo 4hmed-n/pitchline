@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="pitchline — record a voice clip, estimate its pitch contour from scratch, and compare it with a reference." />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#0d0221" />
     <title>pitchline — pitch tracking from scratch</title>
   </head>
   <body>
@@ -13,16 +13,23 @@
       <p class="tagline">Record a voice clip, estimate its pitch contour from scratch, and compare it with a reference.</p>
 
       <div class="controls">
-        <button id="record-btn">🎤 Record (3s)</button>
-        <button id="load-btn">📁 Load WAV</button>
+        <button id="record-btn" class="btn">🎤 Record (3s)</button>
+        <button id="load-btn" class="btn btn-secondary">📁 Load WAV</button>
         <input type="file" id="file-input" accept=".wav,audio/wav" />
-        <select id="ref-select">
+        <select id="ref-select" class="select">
           <option value="rising">Rising contour</option>
           <option value="falling">Falling contour</option>
           <option value="dip">Dip contour</option>
           <option value="peak">Peak contour</option>
           <option value="valley">Valley contour</option>
         </select>
+        <div class="spectrum">
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+          <div class="spectrum-bar"></div>
+        </div>
       </div>
 
       <canvas id="chart" width="800" height="300"></canvas>
